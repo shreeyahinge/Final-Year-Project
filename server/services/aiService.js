@@ -42,7 +42,7 @@ const analyseWithLocalModel = async (imageInput) => {
       body.image_base64 = imageInput;
     }
 
-    const { data } = await axios.post(`${localModelUrl()}/predict`, body, { timeout: 10000 });
+    const { data } = await axios.post(`${localModelUrl()}/predict`, body, { timeout: 30000 });
     const label = data.class;
     const confidence = Math.round(data.confidence * 100);
 

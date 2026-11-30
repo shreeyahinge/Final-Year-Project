@@ -24,7 +24,7 @@ const verifyCleanBinWithLocalModel = async (afterPhotoUrl) => {
     const { data } = await axios.post(
       `${baseUrl}/predict`,
       body,
-      { timeout: 10000 }
+      { timeout: 30000 }
     );
     const isClean = data.class === "empty";
     const confidence = Math.round(data.confidence * 100);

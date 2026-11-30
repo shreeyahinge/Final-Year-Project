@@ -438,7 +438,7 @@ export default function AdminDashboard() {
                               fontWeight: "700",
                               color: fillState(r.fillLevel).color,
                             }}>
-                              {fillState(r.fillLevel).label} ({r.fillLevel}%)
+                              {fillState(r.fillLevel).label}
                             </span>
                           </td>
 
@@ -598,7 +598,6 @@ export default function AdminDashboard() {
                       <th style={styles.th}>Bin Location</th>
                       <th style={styles.th}>Priority</th>
                       <th style={styles.th}>Task Status</th>
-                      <th style={styles.th}>AI Verification</th>
                       <th style={styles.th}>Assigned Date</th>
                       <th style={styles.th}>Photos</th>
                       <th style={styles.th}>Action</th>
@@ -659,17 +658,6 @@ export default function AdminDashboard() {
                             }}>
                               {t.status === "completed" ? "✅ Completed" : t.status === "in_progress" ? "🔄 In Progress" : "⏳ Pending"}
                             </span>
-                          </td>
-                          <td style={styles.td}>
-                            {t.aiVerified ? (
-                              <span style={{ color: "#16a34a", fontWeight: "600", fontSize: "12px" }}>
-                                ✓ Verified Clean
-                              </span>
-                            ) : (
-                              <span style={{ color: "#6b7280", fontSize: "12px" }}>
-                                Pending completion
-                              </span>
-                            )}
                           </td>
                           <td style={styles.td}>
                             {new Date(t.createdAt).toLocaleDateString()}

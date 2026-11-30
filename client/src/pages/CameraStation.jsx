@@ -630,7 +630,7 @@ export default function CameraStation() {
                       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
                         <span style={{ fontSize: "12px", color: "#6b7280" }}>Bin State:</span>
                         <span style={{ fontWeight: "700", color: fillState(latestResult.aiResult?.fillLevel).color, fontSize: "13px" }}>
-                          {fillState(latestResult.aiResult?.fillLevel).label} ({latestResult.aiResult?.fillLevel || 0}%)
+                          {fillState(latestResult.aiResult?.fillLevel).label}
                         </span>
                       </div>
 

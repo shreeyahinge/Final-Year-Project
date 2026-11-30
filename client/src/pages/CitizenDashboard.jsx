@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import API from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
-import { fillState } from "../utils/fillState";
+import { fillState, fillRange } from "../utils/fillState";
 
 const priorityColor = {
   low: "#10b981",
@@ -504,7 +504,7 @@ export default function CitizenDashboard() {
                         🗑️ {fillState(r.fillLevel).label}
                       </span>
                       <span style={styles.reportDetail}>
-                        📊 Fill: {r.fillLevel}%
+                        📊 Fill: {fillRange(r.fillLevel)}
                       </span>
                       <span style={styles.reportDetail}>
                         📅 {new Date(r.createdAt).toLocaleDateString()}

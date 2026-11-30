@@ -26,7 +26,7 @@ from ultralytics import YOLO
 
 ML_DIR = Path(__file__).resolve().parents[1]
 MODELS_DIR = ML_DIR / "models"
-DEFAULT_VERSION = os.getenv("ML_MODEL_VERSION", "v1")
+DEFAULT_VERSION = os.getenv("ML_MODEL_VERSION", "v3")
 
 app = FastAPI(title="SmartBin fill-level model")
 
