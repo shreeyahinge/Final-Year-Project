@@ -193,3 +193,23 @@ ml/evaluate_real.py  Evaluates a model on labelled test photos
 ```
 
 Training data, training runs, and the synthetic image generator are kept out of git. You only need them to train new models.
+
+---
+
+## Credits and licences
+
+**Datasets**
+- **Waste bin dataset (simulated and real images)**, Kirsch, A. and Rexilius, J., Hugging Face: https://huggingface.co/datasets/akirsch1/waste-bin-dataset. Licence: CC BY-SA 4.0. Used to train the classification models. Please cite the paper if you publish results: Kirsch & Rexilius, *Vision-Based Autonomous Waste Bin Fill-Level Monitoring with a Micro Aerial Vehicle*, IE 2026, DOI 10.1109/IE69249.2026.11539031.
+- **Waste bin fill level detect (v9)**, project `finalyearproject-vvqft/waste-bin-fill-level-detect2-lxsf4` on Roboflow Universe: https://universe.roboflow.com/finalyearproject-vvqft/waste-bin-fill-level-detect2-lxsf4/dataset/9. Licence: CC BY 4.0. Used as extra training data and as a second test set.
+
+Because the trained models use CC BY-SA 4.0 data, the models and any derived datasets should be shared under CC BY-SA 4.0, with credit to both datasets.
+
+**Models and tools**
+- **YOLO11** (Ultralytics) for classification. Ultralytics is licensed under AGPL-3.0: https://github.com/ultralytics/ultralytics
+- Pretrained starting weights (`yolo11n-cls.pt`, `yolo11s-cls.pt`) trained on ImageNet, downloaded by Ultralytics.
+- **Google Gemini API** for the photo "is this a bin" check and, optionally, photo analysis.
+
+**Services and libraries**
+- **Cloudinary** for photo storage.
+- **OpenStreetMap** contributors for map tiles: https://www.openstreetmap.org/copyright
+- **Leaflet**, **React**, **Express**, **Mongoose**, **Socket.io**, **sharp**, and **FastAPI**, each under its own open-source licence.
