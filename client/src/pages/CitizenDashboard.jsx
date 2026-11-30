@@ -813,8 +813,9 @@ const styles = {
   photoPreview: { marginTop: "10px" },
   previewImg: {
     width: "100%",
-    maxHeight: "200px",
-    objectFit: "cover",
+    maxHeight: "260px",
+    objectFit: "contain",
+    background: "#f3f4f6",
     borderRadius: "8px",
     border: "1px solid #e5e7eb",
   },
