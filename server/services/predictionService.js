@@ -44,7 +44,10 @@ const predictOverflow = async (binId) => {
       return { canPredict: false, message: "Could not calculate regression" };
     }
 
-    const { slope, intercept } = regression;
+    // x is "hours ago", so the fitted slope has the opposite sign to the real fill rate.
+    // Negate it so a rising fill level gives a positive rate.
+    const slope = -regression.slope;
+    const { intercept } = regression;
 
     // Predict when fill level reaches 90%
     if (slope <= 0) {

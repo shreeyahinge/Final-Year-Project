@@ -475,6 +475,9 @@ export default function CitizenDashboard() {
                           📍 {r.bin?.location?.address}
                         </p>
                         <p style={styles.reportMeta}>
+                          🆔 Bin ID: {r.bin?.binId || "not available"}
+                        </p>
+                        <p style={styles.reportMeta}>
                           {r.bin?.area} · {r.bin?.ward} · {r.bin?.city}
                         </p>
                       </div>

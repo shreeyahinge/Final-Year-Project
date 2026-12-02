@@ -634,6 +634,9 @@ export default function AdminDashboard() {
                             <div style={{ fontSize: "12px", color: "#6b7280" }}>
                               {t.bin?.ward ? `${t.bin.ward}, ` : ""}{t.bin?.area || t.ward}
                             </div>
+                            {t.bin?.binId && (
+                              <span style={styles.binCode}>{t.bin.binId}</span>
+                            )}
                           </td>
                           <td style={styles.td}>
                             <span style={{

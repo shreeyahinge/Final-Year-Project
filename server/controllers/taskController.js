@@ -123,7 +123,7 @@ const getMyTasks = async (req, res) => {
       status: { $in: ["pending", "in_progress"] },
     })
       .populate("report", "photoUrl aiScore priority notes location")
-      .populate("bin", "location city ward area fillLevel status")
+      .populate("bin", "binId location city ward area fillLevel status locationType")
       .sort({ priority: -1, createdAt: -1 });
 
     res.json(tasks);
@@ -185,7 +185,7 @@ const completeTask = async (req, res) => {
 
     if (!verification.verified) {
       return res.status(400).json({
-        message: "Task cannot be closed — AI detected waste still remaining",
+        message: "Task cannot be closed — Detected waste still remaining",
         verification,
         hint: "Please clean the bin completely and upload a new photo",
       });

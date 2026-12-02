@@ -239,6 +239,9 @@ export default function OfficerDashboard() {
                         </p>
                         <div style={styles.taskDetails}>
                           <span style={styles.taskDetail}>
+                            🆔 Bin ID: {task.bin?.binId || "not available"}
+                          </span>
+                          <span style={styles.taskDetail}>
                             📊 Fill Level: {fillRange(task.bin?.fillLevel)}
                           </span>
                           <span style={styles.taskDetail}>
@@ -253,24 +256,6 @@ export default function OfficerDashboard() {
                             💬 "{task.report.notes}"
                           </p>
                         )}
-                      </div>
-
-                      {/* Fill Level Bar */}
-                      <div style={styles.fillWrap}>
-                        <div style={styles.fillTrack}>
-                          <div style={{
-                            height: "100%",
-                            width: `${task.bin?.fillLevel || 0}%`,
-                            background: (task.bin?.fillLevel || 0) >= 85
-                              ? "#ef4444"
-                              : (task.bin?.fillLevel || 0) >= 50
-                              ? "#f59e0b" : "#10b981",
-                            borderRadius: "4px",
-                          }} />
-                        </div>
-                        <span style={styles.fillLabel}>
-                          {task.bin?.fillLevel || 0}%
-                        </span>
                       </div>
 
                       {/* Action Buttons */}
