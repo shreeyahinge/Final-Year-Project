@@ -132,20 +132,14 @@ const liveDetectBin = async (req, res) => {
         });
 
         // Find officer in that city/ward
-        let officer = await User.findOne({
+        // Officer must match both the bin's city and ward (case-insensitive)
+        const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const officer = await User.findOne({
           role: "officer",
-          city: new RegExp(`^${bin.city}$`, "i"),
-          assignedWard: bin.ward,
+          city: new RegExp(`^${escapeRegex(bin.city.trim())}$`, "i"),
+          assignedWard: new RegExp(`^${escapeRegex(bin.ward.trim())}$`, "i"),
           isActive: true,
         });
-
-        if (!officer) {
-          officer = await User.findOne({
-            role: "officer",
-            city: new RegExp(`^${bin.city}$`, "i"),
-            isActive: true,
-          });
-        }
 
         if (officer) {
           automatedTask = await Task.create({

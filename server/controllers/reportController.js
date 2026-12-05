@@ -111,9 +111,12 @@ const createReport = async (req, res) => {
 
     // Auto-create task for high/critical
     if (priority === "high" || priority === "critical") {
+      // Officer must match both the bin's city and ward (case-insensitive)
+      const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const officer = await User.findOne({
         role: "officer",
-        city: new RegExp(`^${bin.city}$`, "i"),
+        city: new RegExp(`^${escapeRegex(bin.city.trim())}$`, "i"),
+        assignedWard: new RegExp(`^${escapeRegex(bin.ward.trim())}$`, "i"),
         isActive: true,
       });
 

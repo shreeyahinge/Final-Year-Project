@@ -173,7 +173,7 @@ export default function OfficerDashboard() {
                 ...(activeTab === tab ? styles.tabActive : {}),
               }}
             >
-              {tab === "tasks" ? "🔧 My Tasks" : "📋 All Reports"}
+              {tab === "tasks" ? "🔧 My Tasks" : "📋 Upcoming Tasks"}
             </button>
           ))}
         </div>

@@ -9,7 +9,15 @@ const generateToken = (id, role) => {
 const registerUser = async (req, res) => {
   try {
     console.log("register hit", req.body);
-    const { name, email, password, role, city } = req.body;
+    const { name, email, password, role, city, ward } = req.body;
+
+    // Required fields depend on the role
+    const required = { name, email, password, city };
+    if (role === "officer") required.ward = ward;
+    const missing = Object.entries(required).filter(([, v]) => !v || !String(v).trim()).map(([k]) => k);
+    if (missing.length) {
+      return res.status(400).json({ message: `Please fill in: ${missing.join(", ")}` });
+    }
 
     const userExists = await User.findOne({ email });
     if (userExists) {
@@ -26,6 +34,7 @@ const registerUser = async (req, res) => {
       password: hashedPassword,
       role,
       city,
+      assignedWard: role === "officer" ? ward.trim() : "",
     });
 
     res.status(201).json({
