@@ -7,6 +7,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import CitizenDashboard from "./pages/CitizenDashboard";
 import OfficerDashboard from "./pages/OfficerDashboard";
 import CameraStation from "./pages/CameraStation";
+import PhoneCamera from "./pages/PhoneCamera";
 
 // Protected route wrapper to check for authentication and roles
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -41,7 +42,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Live Road Camera & CCTV Station (Admin Only) */}
+        {/* Phone camera page: opened from the link the admin generates. No login. */}
+        <Route path="/cam/:token" element={<PhoneCamera />} />
+
+        {/* Live Camera Station (Admin Only) */}
         <Route
           path="/camera-station"
           element={

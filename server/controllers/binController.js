@@ -27,6 +27,11 @@ const liveDetectBin = async (req, res) => {
     const aiResult = await analyseWasteImage(imageInput);
     console.log("[IoT Live Camera] AI result:", aiResult);
 
+    // Do not change the bin or dispatch anything when the model is unreachable
+    if (aiResult.error) {
+      return res.status(503).json({ message: `Detection model unavailable: ${aiResult.error}` });
+    }
+
     const detectedFillLevel = aiResult.fillLevel || 0;
     const aiScore = aiResult.aiScore || 0;
 
@@ -56,6 +61,18 @@ const liveDetectBin = async (req, res) => {
         status: bin.status,
         address: bin.location?.address,
         updatedAt: bin.lastUpdated,
+      });
+    }
+
+    // Phone camera feed: push the frame and its prediction to the admin dashboard
+    if (io && source === "phone_cctv") {
+      io.to("admin_room").emit("camera_frame", {
+        binId: bin._id,
+        imageBase64,
+        fillLevel: detectedFillLevel,
+        state: aiResult.predictedClass || null,
+        confidence: aiResult.confidence ?? null,
+        time: Date.now(),
       });
     }
 

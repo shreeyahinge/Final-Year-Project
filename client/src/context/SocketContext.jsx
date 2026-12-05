@@ -12,7 +12,8 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     if (!user) return;
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL;
+    // Empty VITE_SOCKET_URL connects to the same origin (the Vite proxy)
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || undefined;
     const newSocket = io(socketUrl);
     setSocket(newSocket);
 

@@ -56,6 +56,8 @@ const analyseWithLocalModel = async (imageInput) => {
       wasteType: "unknown",
       reasoning: `Local model ${data.version}: ${label} (${confidence}% confidence)`,
       modelVersion: data.version,
+      predictedClass: label,
+      confidence: data.confidence,
     };
   } catch (error) {
     console.error("Local model error:", error.message);

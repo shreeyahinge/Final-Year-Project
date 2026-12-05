@@ -46,7 +46,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "6mb" })); // phone camera frames are sent as base64
 
 // All routes
 app.use("/api/auth",      require("./routes/auth"));
@@ -55,6 +55,7 @@ app.use("/api/reports",   require("./routes/reports"));
 app.use("/api/tasks",     require("./routes/tasks"));
 app.use("/api/upload",    require("./routes/upload"));
 app.use("/api/analytics", require("./routes/analytics"));
+app.use("/api/camera",    require("./routes/camera"));
 
 app.get("/api/health", (req, res) => {
   res.json({
