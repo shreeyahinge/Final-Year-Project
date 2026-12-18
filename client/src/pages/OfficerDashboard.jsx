@@ -216,6 +216,11 @@ export default function OfficerDashboard() {
                           {task.priority === "high" && "⚠️ "}
                           {task.priority.toUpperCase()}
                         </span>
+                        {task.reportCount > 1 && (
+                          <span style={{ ...styles.priorityBadge, background: "#e0e7ff", color: "#3730a3" }}>
+                            📋 Number of reports: {task.reportCount}
+                          </span>
+                        )}
                         <span style={styles.taskStatus}>
                           {task.status === "pending" ? "⏳ Pending"
                             : task.status === "in_progress" ? "🔄 In Progress"
@@ -247,8 +252,8 @@ export default function OfficerDashboard() {
                           <span style={styles.taskDetail}>
                             🗑️ {fillState(task.bin?.fillLevel).label}
                           </span>
-                          <span style={styles.taskDetail}>
-                            📅 {new Date(task.createdAt).toLocaleDateString()}
+                          <span style={{ ...styles.taskDetail, width: "100%" }}>
+                            🕒 Reported: {new Date(task.report?.createdAt || task.createdAt).toLocaleString()}
                           </span>
                         </div>
                         {task.report?.notes && (
@@ -330,8 +335,8 @@ export default function OfficerDashboard() {
                     <div style={styles.reportDetails}>
                       <span>🗑️ {fillState(r.fillLevel).label}</span>
                       <span>📊 Fill: {fillRange(r.fillLevel)}</span>
-                      <span>
-                        📅 {new Date(r.createdAt).toLocaleDateString()}
+                      <span style={{ width: "100%" }}>
+                        🕒 Reported: {new Date(r.createdAt).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -474,7 +479,7 @@ const styles = {
   },
   reportMeta: { fontSize: "12px", color: "#6b7280" },
   reportDetails: {
-    display: "flex", gap: "16px",
+    display: "flex", flexWrap: "wrap", gap: "16px",
     fontSize: "12px", color: "#6b7280",
   },
 };

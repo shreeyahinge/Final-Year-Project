@@ -57,6 +57,17 @@ const taskSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    // Reports from citizens about the same bin, merged into this task
+    reportCount: {
+      type: Number,
+      default: 1,
+    },
+    linkedReports: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Report",
+      },
+    ],
     startedAt: {
       type: Date,
       default: null,

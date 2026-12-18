@@ -26,6 +26,7 @@ export default function CitizenDashboard() {
   const [activeTab, setActiveTab] = useState("report");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [duplicateNotice, setDuplicateNotice] = useState(false);
 
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
@@ -176,7 +177,9 @@ export default function CitizenDashboard() {
         latitude: form.latitude || bins.find((b) => b._id === form.binId)?.location.coordinates[1],
         longitude: form.longitude || bins.find((b) => b._id === form.binId)?.location.coordinates[0],
       });
-      if (response.data.message && response.data.message.includes("auto-rejected")) {
+      if (response.data.duplicate) {
+        setDuplicateNotice(true);
+      } else if (response.data.message && response.data.message.includes("auto-rejected")) {
         toast.error(`❌ ${response.data.message}`, { duration: 5000 });
       } else if (response.data.report?.status === "rejected") {
         // Empty bin: no error, just a notice
@@ -207,6 +210,21 @@ export default function CitizenDashboard() {
   return (
     <div style={styles.page}>
       <Navbar />
+
+      {duplicateNotice && (
+        <div style={styles.popupOverlay}>
+          <div style={styles.popupCard}>
+            <div style={{ fontSize: "40px", marginBottom: "8px" }}>📌</div>
+            <h3 style={styles.popupTitle}>Bin already reported</h3>
+            <p style={styles.popupText}>
+              This bin has already been reported and an officer is working on it.
+            </p>
+            <button onClick={() => setDuplicateNotice(false)} style={styles.popupBtn}>
+              OK
+            </button>
+          </div>
+        </div>
+      )}
       <div style={styles.container}>
         {/* Welcome + Points Banner */}
         <div style={styles.banner}>
@@ -509,8 +527,8 @@ export default function CitizenDashboard() {
                       <span style={styles.reportDetail}>
                         📊 Fill: {fillRange(r.fillLevel)}
                       </span>
-                      <span style={styles.reportDetail}>
-                        📅 {new Date(r.createdAt).toLocaleDateString()}
+                      <span style={{ ...styles.reportDetail, width: "100%" }}>
+                        🕒 Reported: {new Date(r.createdAt).toLocaleString()}
                       </span>
                     </div>
                     {r.notes && <p style={styles.reportNotes}>"{r.notes}"</p>}
@@ -723,6 +741,36 @@ const styles = {
     fontWeight: "700",
     cursor: "pointer",
     boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+  },
+  popupOverlay: {
+    position: "fixed",
+    inset: 0,
+    background: "rgba(15, 23, 42, 0.5)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1000,
+  },
+  popupCard: {
+    background: "#ffffff",
+    borderRadius: "14px",
+    padding: "28px",
+    width: "100%",
+    maxWidth: "360px",
+    textAlign: "center",
+    boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
+  },
+  popupTitle: { fontSize: "18px", fontWeight: "700", color: "#111827", margin: "0 0 8px" },
+  popupText: { fontSize: "14px", color: "#4b5563", margin: "0 0 20px", lineHeight: "1.5" },
+  popupBtn: {
+    padding: "10px 28px",
+    background: "#166534",
+    color: "#ffffff",
+    border: "none",
+    borderRadius: "8px",
+    fontSize: "14px",
+    fontWeight: "600",
+    cursor: "pointer",
   },
   empty: { textAlign: "center", padding: "40px", color: "#6b7280" },
   reportsList: { display: "flex", flexDirection: "column", gap: "12px" },

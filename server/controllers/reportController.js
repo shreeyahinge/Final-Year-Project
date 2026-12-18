@@ -3,6 +3,7 @@ const Bin = require("../models/Bin");
 const User = require("../models/User");
 const Task = require("../models/Task");
 const { analyseWasteImage } = require("../services/aiService");
+const { findRecentOpenTask, mergeIntoTask } = require("../services/taskService");
 
 const getPriority = (score) => {
   if (score >= 85) return "critical";
@@ -20,6 +21,36 @@ const createReport = async (req, res) => {
     const bin = await Bin.findById(binId);
     if (!bin) {
       return res.status(404).json({ message: "Bin not found" });
+    }
+
+    // Bin already has an open task from the last 30 minutes: link this report to it.
+    // No new task, no bin update; the citizen still earns green points.
+    const openTask = await findRecentOpenTask(bin._id);
+    if (openTask) {
+      const duplicate = await Report.create({
+        citizen: req.user._id,
+        bin: binId,
+        photoUrl: photoUrl || "",
+        aiScore: 0,
+        fillLevel: fillLevel || 0,
+        priority: openTask.priority,
+        status: "assigned",
+        location: { latitude, longitude },
+        city: bin.city,
+        ward: bin.ward,
+        area: bin.area,
+        notes,
+      });
+
+      const updatedTask = await mergeIntoTask(openTask._id, duplicate._id);
+      await User.findByIdAndUpdate(req.user._id, { $inc: { greenPoints: 10 } });
+
+      return res.status(201).json({
+        duplicate: true,
+        message: "This bin has already been reported and an officer is working on it",
+        report: duplicate,
+        task: { _id: updatedTask._id, status: updatedTask.status, reportCount: updatedTask.reportCount },
+      });
     }
 
     // Run Gemini AI analysis

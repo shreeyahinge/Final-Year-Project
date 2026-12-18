@@ -122,7 +122,7 @@ const getMyTasks = async (req, res) => {
       assignedTo: req.user._id,
       status: { $in: ["pending", "in_progress"] },
     })
-      .populate("report", "photoUrl aiScore priority notes location")
+      .populate("report", "photoUrl aiScore priority notes location createdAt")
       .populate("bin", "binId location city ward area fillLevel status locationType")
       .sort({ priority: -1, createdAt: -1 });
 
@@ -206,7 +206,26 @@ const completeTask = async (req, res) => {
     });
 
     // Resolve the report
-    await Report.findByIdAndUpdate(task.report, { status: "resolved" });
+    // Includes reports merged into this task within the 30-minute window
+    await Report.updateMany(
+      { _id: { $in: [task.report, ...task.linkedReports] } },
+      { status: "resolved" }
+    );
+
+    // The bin is clean now, so close any other open tasks for it and resolve their reports
+    const otherOpenTasks = await Task.find({
+      bin: task.bin,
+      status: { $in: ["pending", "in_progress"] },
+      _id: { $ne: task._id },
+    });
+    if (otherOpenTasks.length > 0) {
+      const otherReportIds = otherOpenTasks.flatMap((t) => [t.report, ...t.linkedReports]);
+      await Task.updateMany(
+        { _id: { $in: otherOpenTasks.map((t) => t._id) } },
+        { status: "completed", completedAt: Date.now() }
+      );
+      await Report.updateMany({ _id: { $in: otherReportIds } }, { status: "resolved" });
+    }
 
     // Notify admin via Socket.io
     const io = req.app.get("io");

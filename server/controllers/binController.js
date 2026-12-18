@@ -5,6 +5,7 @@ const User = require("../models/User");
 const { analyseWasteImage } = require("../services/aiService");
 const { cloudinary } = require("../config/cloudinary");
 const { predictOverflow } = require("../services/predictionService");
+const { findRecentOpenTask, mergeIntoTask } = require("../services/taskService");
 
 // @route  POST /api/bins/:id/live-detect
 // @access Protected
@@ -85,15 +86,13 @@ const liveDetectBin = async (req, res) => {
 
     // Auto-create Report and dispatch Task if waste level is High or Critical (>= 60%)
     if ((priority === "critical" || priority === "high") && aiResult.isWaste) {
-      // Check if there is already an active pending/in_progress task for this bin within the last 30 minutes
-      const thirtyMinsAgo = new Date(Date.now() - 30 * 60 * 1000);
-      const existingActiveTask = await Task.findOne({
-        bin: bin._id,
-        status: { $in: ["pending", "in_progress"] },
-        createdAt: { $gte: thirtyMinsAgo },
-      });
+      // Open task from the last 30 minutes: count this frame on it silently (no new report or task)
+      const recentTask = await findRecentOpenTask(bin._id);
+      if (recentTask) {
+        await mergeIntoTask(recentTask._id);
+      }
 
-      if (!existingActiveTask) {
+      if (!recentTask) {
         let storedPhotoUrl = photoUrl || "";
         if (imageBase64 && imageBase64.startsWith("data:")) {
           try {
