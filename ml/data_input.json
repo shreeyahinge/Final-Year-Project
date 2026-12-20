@@ -1,0 +1,164 @@
+{
+  "users": [
+    {
+      "_id": { "$oid": "665000000000000000000001" },
+      "name": "Admin Sample",
+      "email": "admin@smartbin.test",
+      "password": "Password123",
+      "role": "admin",
+      "phone": "9000000001",
+      "city": "Mumbai",
+      "assignedWard": "",
+      "assignedZone": "",
+      "greenPoints": 0,
+      "isActive": true
+    },
+    {
+      "_id": { "$oid": "665000000000000000000002" },
+      "name": "Officer Ward 12",
+      "email": "officer12@smartbin.test",
+      "password": "Password123",
+      "role": "officer",
+      "phone": "9000000002",
+      "city": "Mumbai",
+      "assignedWard": "Ward 12",
+      "assignedZone": "",
+      "greenPoints": 0,
+      "isActive": true
+    },
+    {
+      "_id": { "$oid": "665000000000000000000003" },
+      "name": "Officer Ward 42",
+      "email": "officer42@smartbin.test",
+      "password": "Password123",
+      "role": "officer",
+      "phone": "9000000003",
+      "city": "Mumbai",
+      "assignedWard": "Ward 42",
+      "assignedZone": "",
+      "greenPoints": 0,
+      "isActive": true
+    },
+    {
+      "_id": { "$oid": "665000000000000000000004" },
+      "name": "Citizen Sample",
+      "email": "citizen@smartbin.test",
+      "password": "Password123",
+      "role": "citizen",
+      "phone": "9000000004",
+      "city": "Mumbai",
+      "assignedWard": "",
+      "assignedZone": "",
+      "greenPoints": 20,
+      "isActive": true
+    }
+  ],
+  "bins": [
+    {
+      "_id": { "$oid": "665000000000000000000101" },
+      "binId": "MUM-WARD12-001",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.8777, 19.0760],
+        "address": "Near Gate 3, Main Road, Andheri East"
+      },
+      "city": "Mumbai",
+      "ward": "Ward 12",
+      "area": "Andheri East",
+      "locationType": "street",
+      "capacity": 100,
+      "fillLevel": 85,
+      "status": "critical",
+      "assignedOfficer": { "$oid": "665000000000000000000002" },
+      "isActive": true
+    },
+    {
+      "_id": { "$oid": "665000000000000000000102" },
+      "binId": "MUM-WARD12-002",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.8692, 19.0596],
+        "address": "Opposite Market Entrance, Andheri West"
+      },
+      "city": "Mumbai",
+      "ward": "Ward 12",
+      "area": "Andheri West",
+      "locationType": "market",
+      "capacity": 120,
+      "fillLevel": 50,
+      "status": "medium",
+      "assignedOfficer": { "$oid": "665000000000000000000002" },
+      "isActive": true
+    },
+    {
+      "_id": { "$oid": "665000000000000000000103" },
+      "binId": "MUM-WARD42-001",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.8347, 19.1136],
+        "address": "Near Park Entrance, Goregaon West"
+      },
+      "city": "Mumbai",
+      "ward": "Ward 42",
+      "area": "Goregaon West",
+      "locationType": "park",
+      "capacity": 100,
+      "fillLevel": 0,
+      "status": "clean",
+      "assignedOfficer": { "$oid": "665000000000000000000003" },
+      "isActive": true
+    }
+  ],
+  "reports": [
+    {
+      "_id": { "$oid": "665000000000000000000201" },
+      "citizen": { "$oid": "665000000000000000000004" },
+      "bin": { "$oid": "665000000000000000000101" },
+      "photoUrl": "https://example.com/photos/sample-full-bin.jpg",
+      "aiScore": 100,
+      "aiLabels": ["waste", "bin"],
+      "modelVersion": "v3",
+      "fillLevel": 100,
+      "priority": "critical",
+      "status": "assigned",
+      "location": { "latitude": 19.0760, "longitude": 72.8777 },
+      "city": "Mumbai",
+      "ward": "Ward 12",
+      "area": "Andheri East",
+      "notes": "Bin overflowing onto the footpath"
+    },
+    {
+      "_id": { "$oid": "665000000000000000000202" },
+      "citizen": { "$oid": "665000000000000000000004" },
+      "bin": { "$oid": "665000000000000000000102" },
+      "photoUrl": "https://example.com/photos/sample-half-bin.jpg",
+      "aiScore": 50,
+      "aiLabels": ["waste"],
+      "modelVersion": "v3",
+      "fillLevel": 50,
+      "priority": "medium",
+      "status": "pending",
+      "location": { "latitude": 19.0596, "longitude": 72.8692 },
+      "city": "Mumbai",
+      "ward": "Ward 12",
+      "area": "Andheri West",
+      "notes": ""
+    }
+  ],
+  "tasks": [
+    {
+      "_id": { "$oid": "665000000000000000000301" },
+      "report": { "$oid": "665000000000000000000201" },
+      "bin": { "$oid": "665000000000000000000101" },
+      "assignedTo": { "$oid": "665000000000000000000002" },
+      "assignedBy": { "$oid": "665000000000000000000001" },
+      "status": "pending",
+      "priority": "critical",
+      "city": "Mumbai",
+      "ward": "Ward 12",
+      "notes": "Auto-dispatched via sample data",
+      "reportCount": 1,
+      "linkedReports": []
+    }
+  ]
+}
