@@ -20,7 +20,6 @@ export default function OfficerDashboard() {
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(null);
 
-  const [optimisedRoute, setOptimisedRoute] = useState(null);
   const [optimising, setOptimising] = useState(false);
 
   useEffect(() => {
@@ -92,7 +91,6 @@ export default function OfficerDashboard() {
   setOptimising(true);
   try {
     const { data } = await API.get("/tasks/optimise-route");
-    setOptimisedRoute(data);
     if (data.googleMapsUrl) {
       window.open(data.googleMapsUrl, "_blank");
     }
